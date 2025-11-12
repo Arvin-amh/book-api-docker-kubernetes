@@ -1,0 +1,31 @@
+FROM python:3.11-slim
+
+LABEL org.opencontainers.image.title="Tehran Weather API" \
+      org.opencontainers.image.description="Simple Flask service that returns current weather for Tehran using OpenWeatherMap" \
+      org.opencontainers.image.version="1.0.0" \
+      org.opencontainers.image.authors="Arvin Amirhosseini" \
+      org.opencontainers.image.licenses="MIT"
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+WORKDIR /app
+
+RUN addgroup --system app && adduser --system --ingroup app app
+
+COPY requirements.txt .
+
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY main.py .
+
+USER app
+
+EXPOSE 5000
+
+HEALTHCHECK --interval=30s --timeout=5s --retries=3 CMD \
+  python -c "import requests,sys; \
+r=requests.get('http://127.0.0.1:5000/'); \
+sys.exit(0 if r.status_code==200 else 1)"
+
+CMD ["python", "main.py"]
