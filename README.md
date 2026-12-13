@@ -7,7 +7,7 @@ A small FastAPI and MySQL CRUD service developed through a Docker exercise and a
 - Demonstrates two container images for a small weather endpoint and a separate, persistent book API.
 - The FastAPI API implements create, list, get, update, and delete operations. Its MySQL database persists records through a named volume in Compose.
 - Kubernetes manifests configure independent API and MySQL deployments, service discovery, application settings, and a persistent volume claim.
-- Includes a small introductory manifest and reports documenting the container and cluster runs.
+- Includes a small introductory Kubernetes manifest.
 
 ## Repository contents
 
@@ -23,4 +23,4 @@ For phase 1, use Docker and run `docker compose up --build` inside `phase-1/part
 
 ## Notes
 
-Use a disposable local environment and sample records. Each phase folder also contains its experiment report.
+Use a disposable local environment and sample records. The standalone weather example reads its API key from the runtime `API_KEY` environment variable.
